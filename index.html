@@ -27,10 +27,15 @@ dialog{border:0;padding:0;width:min(1080px,94vw);height:94vh;max-height:94vh;bor
 @media(max-width:900px){body{font-size:17px}.wrap{display:block}main{padding:32px 20px 280px}h1{font-size:28px}
 aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:190px;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:10px 12px;border:0;border-top:1px solid var(--line)}aside h3{display:none}.list{display:flex;gap:10px}.card{width:250px;flex:none;margin:0;height:168px}.card .th{height:108px}.card img{width:auto;height:auto;max-width:none;width:100%}.card div{font-size:13px}.bar .zoom{display:none}.bar{flex-wrap:wrap;padding:12px 16px}.bar span{flex:1 0 100%}.bar .tx{margin-right:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.bd.rb{transform:translate(-92%,-50%)}</style></head><body>
+.bd.rb{transform:translate(-92%,-50%)}.rvbar{background:#2f5d50;color:#fff;font:15px/1.4 system-ui,sans-serif;padding:12px 40px;display:flex;justify-content:space-between;gap:16px}.rvbar a{color:#fff;text-underline-offset:3px}
+.rvdate{font:15px/1.5 system-ui,sans-serif;color:var(--mut);margin:0 0 16px}.rvcite{background:var(--side);border-radius:6px;padding:14px 18px;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-start}.rvcite>div{flex:1 1 320px;min-width:0}.rvcite p{margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}.rvcite .rvl{font:14px/1.5 system-ui,sans-serif;color:var(--mut);margin:0 0 4px}
+.rvcite button{font:500 14px system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid #b9beb8;border-radius:4px;padding:8px 13px;cursor:pointer}@media(max-width:900px){.rvbar{padding:12px 20px}}@media print{.rvcite button{display:none}}
+</style></head><body>
+<div class="rvbar"><span>Rear View</span><a href="https://woidac.github.io/">← Back to home</a></div>
 <div class="wrap"><main><header>
 <h1>Mariah’s Father: The Case for Christopher Fowler</h1>
-<p class="cap">Dec 4, 2026 · Chloe Woida</p>
+<p class="rvdate">Chloe Woida · 4 December 2026</p>
+<div class="rvcite"><div><p class="rvl">Cite this report</p><p id="rvtext">Woida, Chloe. “Mariah’s Father: The Case for Christopher Fowler.” <i>Rear View</i>, 4 December 2026. https://woidac.github.io/mariah-fowler/.</p></div><button type="button" id="rvcopy" aria-live="polite">Copy citation</button></div>
 <p class="lede">Some researchers suggest that Edward Meeks (about 1756–1850), son of John Meeks of Philipstown, Dutchess (now Putnam) County, New York, was married only once. After discussing the evidence establishing that Edward’s <a href="#sarah">second wife was Sarah Nicholson</a>, this analysis lays out the case that, before Sarah, Edward had <a href="#mariah">a wife named Mariah</a>, who was the mother of his children born before about 1802. The next part sets out why Mariah was <a href="#fowler">the daughter of Christopher Fowler</a> of Philipstown.</p>
 </header>
 
@@ -94,4 +99,10 @@ function show(k){const d=cur=D[k];dlg.classList.toggle('quoted',!!d.q);$('#dt').
 dlg.addEventListener('close',()=>document.documentElement.style.overflow='');dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('.x').onclick=()=>dlg.close();$('.tx').onclick=()=>sc.scrollTop=$('.notes').offsetTop-$('.page').offsetTop;$('.zoom').onclick=()=>{const b=sc.classList.toggle('big');$('.zoom').textContent=b?'Fit to window':'Enlarge';mark()};
 fns.forEach(f=>f.onclick=()=>show(f.dataset.s));
-</script></body></html>
+</script><script>
+(function(){var b=document.getElementById("rvcopy"),c=document.getElementById("rvtext");
+function done(ok){b.textContent=ok?"Copied":"Press Ctrl+C to copy";setTimeout(function(){b.textContent="Copy citation"},2500)}
+function old(){var r=document.createRange(),s=getSelection(),ok=false;r.selectNodeContents(c);s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch(e){}if(ok)s.removeAllRanges();done(ok)}
+b.onclick=function(){try{navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([c.textContent],{type:"text/plain"}),"text/html":new Blob([c.innerHTML],{type:"text/html"})})]).then(function(){done(true)},old)}catch(e){old()}}})();
+</script>
+</body></html>
